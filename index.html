@@ -2,399 +2,978 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Discover exceptional Bali villa stays with KALLORA Villa Management.">
-  <title>KALLORA | Villa Management Bali</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="KALLORA Villa Management Bali. Discover exceptional villa stays and professional property management.">
+<title>KALLORA | Villa Management Bali</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <style>
-    :root {
-      --navy: #0F2D63;
-      --gold: #DBA231;
-      --ivory: #F9F5EC;
-      --mist: #D8E5EF;
-      --sage: #A7B8A6;
-    }
+<style>
+:root {
+  --navy: #0F2D63;
+  --gold: #DBA231;
+  --ivory: #F9F5EC;
+  --mist: #D8E5EF;
+  --sage: #A7B8A6;
+  --white: #FFFFFF;
+  --text: #17345C;
+}
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; }
 
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--ivory);
-      color: var(--navy);
-    }
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: var(--ivory);
+}
 
-    a { text-decoration: none; color: inherit; }
+a {
+  text-decoration: none;
+  color: inherit;
+}
 
-    header {
-      height: 90px;
-      padding: 0 7%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--ivory);
-    }
+button, input, select {
+  font: inherit;
+}
 
-    .logo {
-      font-size: 30px;
-      font-weight: 700;
-      letter-spacing: -1.5px;
-    }
+.top-line {
+  height: 9px;
+  background: var(--navy);
+}
 
-    .logo span { color: var(--gold); }
+/* NAVIGATION */
 
-    .logo small {
-      display: block;
-      font-size: 10px;
-      letter-spacing: 3px;
-      text-align: center;
-    }
+header {
+  height: 78px;
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6%;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(15,45,99,.06);
+}
 
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 30px;
-      font-size: 13px;
-    }
+.brand {
+  color: var(--navy);
+  line-height: 1;
+  display: inline-block;
+}
 
-    nav a:hover { color: var(--gold); }
+.brand-name {
+  font-size: 35px;
+  font-weight: 800;
+  letter-spacing: -2px;
+}
 
-    .partner-btn {
-      background: var(--gold);
-      padding: 13px 22px;
-      border-radius: 30px;
-      font-weight: 600;
-    }
+.brand-name span { color: var(--gold); }
 
-    .hero {
-      background: var(--navy);
-      color: white;
-      padding: 65px 7% 100px;
-    }
+.brand-sub {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-align: center;
+  margin-top: 3px;
+}
 
-    .hero-content {
-      display: grid;
-      grid-template-columns: 0.8fr 1.2fr;
-      gap: 55px;
-      align-items: center;
-    }
+nav {
+  display: flex;
+  align-items: center;
+  gap: 31px;
+}
 
-    .eyebrow {
-      color: var(--gold);
-      letter-spacing: 3px;
-      font-size: 11px;
-      margin-bottom: 22px;
-    }
+nav a {
+  font-size: 13px;
+  font-weight: 700;
+  transition: color .2s;
+}
 
-    h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(48px, 6vw, 76px);
-      line-height: 1.08;
-      font-weight: 400;
-      margin-bottom: 22px;
-    }
+nav a:hover,
+nav a.active {
+  color: var(--gold);
+}
 
-    .hero-copy {
-      color: #E5EAF1;
-      line-height: 1.9;
-      font-size: 14px;
-      max-width: 420px;
-    }
+.nav-partner {
+  background: var(--gold);
+  color: var(--navy);
+  border-radius: 30px;
+  padding: 13px 22px;
+}
 
-    .hero-image {
-      width: 100%;
-      height: 480px;
-      object-fit: cover;
-    }
+.menu-toggle {
+  display: none;
+  border: 0;
+  background: transparent;
+  color: var(--navy);
+  font-size: 27px;
+  cursor: pointer;
+}
 
-    .hero-link {
-      display: inline-block;
-      margin-top: 30px;
-      color: var(--gold);
-      font-size: 13px;
-      letter-spacing: 1px;
-    }
+/* HERO */
 
-    .section {
-      padding: 100px 7%;
-    }
+.hero {
+  background: var(--navy);
+  color: white;
+  display: grid;
+  grid-template-columns: 34% 66%;
+  min-height: 370px;
+}
 
-    .section-heading {
-      text-align: center;
-      margin-bottom: 50px;
-    }
+.hero-copy {
+  padding: 38px 25px 32px 17%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
 
-    .section-heading h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 42px;
-      font-weight: 400;
-      margin-bottom: 15px;
-    }
+.hero-label {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
 
-    .section-heading p {
-      color: #737C8C;
-      font-size: 14px;
-    }
+.hero h1 {
+  font-size: clamp(36px, 3.5vw, 49px);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -.8px;
+}
 
-    .villa-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 25px;
-    }
+.hero-tagline {
+  color: var(--gold);
+  font-size: 18px;
+  font-weight: 800;
+  font-style: italic;
+  margin-top: 10px;
+}
 
-    .villa-card img {
-      width: 100%;
-      height: 280px;
-      object-fit: cover;
-    }
+.hero-description {
+  color: #F0F3F7;
+  font-size: 13px;
+  line-height: 1.65;
+  margin-top: 12px;
+  max-width: 310px;
+}
 
-    .villa-card h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 23px;
-      font-weight: 400;
-      margin: 18px 0 7px;
-    }
+.why-choose {
+  margin-top: 19px;
+}
 
-    .villa-card p {
-      color: #777;
-      font-size: 12px;
-      letter-spacing: 1px;
-    }
+.why-choose h3 {
+  color: var(--gold);
+  font-size: 15px;
+  margin-bottom: 10px;
+}
 
-    .services {
-      background: var(--mist);
-      text-align: center;
-    }
+.benefit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  margin: 9px 0;
+}
 
-    .service-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 30px;
-      margin-top: 50px;
-    }
+.benefit-icon {
+  color: var(--gold);
+  width: 23px;
+  font-size: 19px;
+  text-align: center;
+}
 
-    .service-card {
-      background: var(--ivory);
-      padding: 40px 25px;
-    }
+.hero-photo {
+  min-height: 370px;
+  overflow: hidden;
+}
 
-    .service-card h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 23px;
-      margin-bottom: 15px;
-      font-weight: 400;
-    }
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  min-height: 370px;
+  object-fit: cover;
+  display: block;
+}
 
-    .service-card p {
-      font-size: 13px;
-      line-height: 1.8;
-      color: #697384;
-    }
+/* SEARCH */
 
-    .contact {
-      background: var(--navy);
-      color: white;
-      text-align: center;
-    }
+.search-area {
+  background: linear-gradient(to bottom, var(--navy) 50%, var(--mist) 50%);
+  padding: 0 7%;
+}
 
-    .contact h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 43px;
-      font-weight: 400;
-      margin-bottom: 20px;
-    }
+.search-bar {
+  position: relative;
+  top: 0;
+  transform: translateY(-2px);
+  max-width: 1110px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 60px;
+  padding: 13px 18px;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr .8fr auto;
+  align-items: center;
+  box-shadow: 0 8px 25px rgba(15,45,99,.12);
+}
 
-    .contact p {
-      color: #E5EAF1;
-      margin-bottom: 30px;
-      line-height: 1.8;
-    }
+.search-field {
+  padding: 7px 18px;
+  border-right: 1px solid #E6E6E6;
+  min-width: 0;
+}
 
-    .contact-btn {
-      display: inline-block;
-      background: var(--gold);
-      color: var(--navy);
-      padding: 15px 30px;
-      border-radius: 30px;
-      font-weight: 600;
-    }
+.search-field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 5px;
+}
 
-    footer {
-      background: var(--ivory);
-      text-align: center;
-      padding: 30px;
-      font-size: 12px;
-      color: #737C8C;
-    }
+.search-field select,
+.search-field input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  color: #7B8491;
+  background: transparent;
+  font-size: 12px;
+}
 
-    @media (max-width: 768px) {
-      header {
-        height: auto;
-        padding: 22px 6%;
-        flex-wrap: wrap;
-        gap: 20px;
-      }
+.search-button {
+  border: 0;
+  border-radius: 35px;
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 800;
+  font-size: 12px;
+  padding: 17px 25px;
+  cursor: pointer;
+  transition: .2s;
+}
 
-      nav {
-        width: 100%;
-        overflow-x: auto;
-        gap: 20px;
-        padding-bottom: 5px;
-      }
+.search-button:hover,
+.nav-partner:hover,
+.owner-button:hover {
+  filter: brightness(.96);
+}
 
-      nav a { white-space: nowrap; }
+/* AUDIENCE */
 
-      .hero { padding: 55px 6% 80px; }
+.audience {
+  background: var(--mist);
+  padding: 28px 6% 25px;
+}
 
-      .hero-content {
-        grid-template-columns: 1fr;
-        gap: 35px;
-      }
+.audience-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  max-width: 1200px;
+  margin: auto;
+}
 
-      .hero-image { height: 300px; }
+.audience-card {
+  min-height: 132px;
+  padding: 25px 35px;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  border-radius: 13px;
+  position: relative;
+  overflow: hidden;
+}
 
-      .section { padding: 70px 6%; }
+.guest-card {
+  background: var(--navy);
+  color: white;
+}
 
-      .villa-grid,
-      .service-grid {
-        grid-template-columns: 1fr;
-      }
+.owner-card {
+  background: #F4E8D2;
+  color: var(--navy);
+}
 
-      .section-heading h2 { font-size: 34px; }
-    }
-  </style>
+.audience-icon {
+  font-size: 38px;
+  min-width: 55px;
+  text-align: center;
+}
+
+.audience-card h3 {
+  font-size: 22px;
+  margin-bottom: 5px;
+}
+
+.audience-card p {
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.audience-button {
+  display: inline-block;
+  border-radius: 30px;
+  padding: 9px 18px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.guest-card .audience-button {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.owner-card .audience-button {
+  background: var(--navy);
+  color: white;
+}
+
+/* SECTION COMMON */
+
+.section {
+  padding: 48px 6%;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.section-title h2 {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.title-line {
+  height: 4px;
+  width: 55px;
+  background: var(--gold);
+  margin-top: 10px;
+}
+
+.text-link {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+/* FEATURED VILLAS */
+
+.featured {
+  background: var(--ivory);
+}
+
+.villa-empty {
+  background: white;
+  border: 1px solid #EAE4D9;
+  border-radius: 14px;
+  text-align: center;
+  padding: 43px 20px;
+}
+
+.villa-empty-icon {
+  font-size: 34px;
+  margin-bottom: 12px;
+}
+
+.villa-empty h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.villa-empty p {
+  color: #747E8D;
+  font-size: 13px;
+  line-height: 1.7;
+  max-width: 470px;
+  margin: auto;
+}
+
+.villa-contact {
+  display: inline-block;
+  margin-top: 18px;
+  background: var(--gold);
+  padding: 11px 22px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* SERVICES */
+
+.services {
+  background: var(--mist);
+}
+
+.services-layout {
+  display: grid;
+  grid-template-columns: 1.15fr repeat(4, 1fr);
+  gap: 0;
+  align-items: center;
+}
+
+.services-intro {
+  padding-right: 25px;
+}
+
+.services-intro h2 {
+  font-size: 27px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.services-intro p {
+  font-size: 12px;
+  line-height: 1.65;
+  color: #465C78;
+}
+
+.service-item {
+  text-align: center;
+  padding: 10px 14px;
+  border-left: 1px solid rgba(15,45,99,.12);
+}
+
+.service-icon {
+  font-size: 29px;
+  color: var(--navy);
+  margin-bottom: 9px;
+}
+
+.service-item h3 {
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.service-item p {
+  color: #52647D;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* WHY KALLORA */
+
+.why-section {
+  background: var(--ivory);
+}
+
+.why-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: center;
+}
+
+.why-photo {
+  width: 100%;
+  height: 255px;
+  object-fit: cover;
+  border-radius: 13px;
+}
+
+.why-content h2 {
+  font-size: 29px;
+  font-weight: 800;
+}
+
+.why-content > p {
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 15px;
+  color: #52647D;
+}
+
+.values {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 25px;
+}
+
+.value {
+  text-align: center;
+  padding: 8px;
+  border-right: 1px solid #DED8CE;
+}
+
+.value:last-child { border: 0; }
+
+.value-icon {
+  color: var(--gold);
+  font-size: 25px;
+  margin-bottom: 7px;
+}
+
+.value h3 {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* FOOTER */
+
+footer {
+  background: var(--navy);
+  color: white;
+  padding: 45px 6% 20px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.footer-brand {
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.footer-brand span { color: var(--gold); }
+
+.footer-description {
+  max-width: 280px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #D7DFEA;
+  margin-top: 10px;
+}
+
+.footer-links h3 {
+  font-size: 13px;
+  color: var(--gold);
+  margin-bottom: 13px;
+}
+
+.footer-links a {
+  display: block;
+  font-size: 12px;
+  color: #E1E7EF;
+  margin: 9px 0;
+}
+
+.copyright {
+  border-top: 1px solid rgba(255,255,255,.18);
+  text-align: center;
+  padding-top: 18px;
+  margin-top: 35px;
+  font-size: 11px;
+  color: #CBD5E1;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+  nav { gap: 16px; }
+  nav a { font-size: 11px; }
+  .hero-copy { padding-left: 12%; }
+  .services-layout {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 25px;
+  }
+  .services-intro { grid-column: span 2; }
+}
+
+@media(max-width: 650px) {
+  header {
+    height: 70px;
+    padding: 0 5%;
+  }
+
+  .brand-name { font-size: 29px; }
+
+  .menu-toggle { display: block; }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 20px 6%;
+    flex-direction: column;
+    align-items: flex-start;
+    box-shadow: 0 10px 15px rgba(0,0,0,.08);
+  }
+
+  nav.open { display: flex; }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-copy {
+    padding: 42px 7%;
+  }
+
+  .hero h1 { font-size: 45px; }
+
+  .hero-photo,
+  .hero-photo img {
+    min-height: 260px;
+    height: 260px;
+  }
+
+  .search-area {
+    padding: 0 5% 20px;
+    background: var(--mist);
+  }
+
+  .search-bar {
+    transform: none;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    border-radius: 16px;
+    padding: 12px;
+    gap: 5px;
+  }
+
+  .search-field {
+    border-right: 0;
+    border-bottom: 1px solid #E6E6E6;
+    padding: 12px;
+  }
+
+  .search-button { margin-top: 8px; }
+
+  .audience { padding: 20px 5%; }
+
+  .audience-grid { grid-template-columns: 1fr; }
+
+  .audience-card {
+    padding: 23px 18px;
+    gap: 15px;
+  }
+
+  .audience-card h3 { font-size: 19px; }
+
+  .section { padding: 40px 5%; }
+
+  .section-title h2 { font-size: 23px; }
+
+  .services-layout {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .services-intro { grid-column: span 2; }
+
+  .service-item { padding: 10px; }
+
+  .why-layout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .why-photo { height: 220px; }
+
+  .footer-content {
+    flex-direction: column;
+    gap: 28px;
+  }
+}
+</style>
 </head>
 
 <body>
 
+<div class="top-line"></div>
+
 <header>
-  <a href="#" class="logo">
-    <span>K</span>ALLORA
-    <small>VILLA MANAGEMENT</small>
+  <a href="#" class="brand">
+    <div class="brand-name"><span>K</span>allora</div>
+    <div class="brand-sub">VILLA MANAGEMENT</div>
   </a>
 
-  <nav>
-    <a href="#">Home</a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+
+  <nav id="mainNav">
+    <a href="#" class="active">Home</a>
     <a href="#villas">Our Villas</a>
     <a href="#services">Our Services</a>
     <a href="#about">About Us</a>
-    <a href="#contact">Contact</a>
-    <a href="#contact" class="partner-btn">Partner With Us ↗</a>
+    <a href="#contact">Contact Us</a>
+    <a href="#partner" class="nav-partner">Partner With Us →</a>
   </nav>
 </header>
 
 <main>
-  <section class="hero">
-    <div class="hero-content">
-      <div>
-        <p class="eyebrow">WELCOME TO KALLORA · BALI</p>
-        <h1>Elevate<br>Your Stay.</h1>
-        <p class="hero-copy">
-          Experience Bali differently. Discover exceptional
-          villa stays with comfort, personalized service,
-          and a touch of Balinese hospitality.
-        </p>
-        <a href="#villas" class="hero-link">
-          DISCOVER OUR VILLAS ↗
-        </a>
+
+<section class="hero">
+  <div class="hero-copy">
+    <p class="hero-label">WELCOME TO KALLORA</p>
+    <h1>ELEVATE<br>YOUR STAY</h1>
+    <p class="hero-tagline">Experience Bali Differently.</p>
+
+    <p class="hero-description">
+      Discover exceptional villa stays with comfort,
+      personalized service, and a touch of Balinese hospitality.
+    </p>
+
+    <div class="why-choose">
+      <h3>WHY CHOOSE US?</h3>
+
+      <div class="benefit">
+        <span class="benefit-icon">♧</span>
+        <span>24/7 Guest Assistance</span>
       </div>
 
-      <img
-        class="hero-image"
-        src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1400"
-        alt="Luxury tropical villa in Bali">
+      <div class="benefit">
+        <span class="benefit-icon">✧</span>
+        <span>Exceptional Cleanliness & Comfort</span>
+      </div>
+
+      <div class="benefit">
+        <span class="benefit-icon">♧</span>
+        <span>Personalized Guest Experience</span>
+      </div>
+
+      <div class="benefit">
+        <span class="benefit-icon">⌖</span>
+        <span>Trusted Local Expertise</span>
+      </div>
     </div>
-  </section>
+  </div>
 
-  <section class="section" id="villas">
-    <div class="section-heading">
-      <p class="eyebrow">DISCOVER BALI</p>
-      <h2>Our Selected Villas</h2>
-      <p>Beautiful spaces, exceptional experiences.</p>
-    </div>
+  <div class="hero-photo">
+    <img
+      src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1600"
+      alt="Luxury tropical Bali villa with swimming pool">
+  </div>
+</section>
 
-    <div class="villa-grid">
-      <article class="villa-card">
-        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900" alt="Luxury villa">
-        <h3>Private Villa Collection</h3>
-        <p>BALI · PRIVATE POOL</p>
-      </article>
-
-      <article class="villa-card">
-        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900" alt="Villa interior">
-        <h3>Elegant Living</h3>
-        <p>BALI · MODERN DESIGN</p>
-      </article>
-
-      <article class="villa-card">
-        <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?w=900" alt="Tropical villa">
-        <h3>Tropical Retreat</h3>
-        <p>BALI · TROPICAL ESCAPE</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="section services" id="services">
-    <div class="section-heading">
-      <p class="eyebrow">WHAT WE DO</p>
-      <h2>Exceptional Property Care</h2>
-      <p>We create seamless experiences for guests and property owners.</p>
+<section class="search-area">
+  <form class="search-bar" id="villaSearch">
+    <div class="search-field">
+      <label for="destination">⌖ &nbsp; Destination</label>
+      <select id="destination">
+        <option value="">Where in Bali?</option>
+        <option>Seminyak</option>
+        <option>Canggu</option>
+        <option>Ubud</option>
+        <option>Sanur</option>
+        <option>Uluwatu</option>
+        <option>Other areas in Bali</option>
+      </select>
     </div>
 
-    <div class="service-grid">
-      <article class="service-card">
-        <h3>Villa Management</h3>
-        <p>Professional property operations and daily management.</p>
-      </article>
-
-      <article class="service-card">
-        <h3>Guest Experience</h3>
-        <p>Personalized hospitality from arrival to departure.</p>
-      </article>
-
-      <article class="service-card">
-        <h3>Property Care</h3>
-        <p>Maintaining quality, comfort, and exceptional standards.</p>
-      </article>
+    <div class="search-field">
+      <label for="checkin">▦ &nbsp; Check-in / Check-out</label>
+      <input type="text" id="checkin" placeholder="Add your dates" onfocus="this.type='date'">
     </div>
-  </section>
 
-  <section class="section" id="about">
-    <div class="section-heading">
-      <p class="eyebrow">OUR PHILOSOPHY</p>
-      <h2>Beauty in Every Stay.</h2>
+    <div class="search-field">
+      <label for="guests">♧ &nbsp; Guests</label>
+      <select id="guests">
+        <option value="2">2 Adults</option>
+        <option value="1">1 Adult</option>
+        <option value="3">3 Guests</option>
+        <option value="4">4 Guests</option>
+        <option value="5">5 Guests</option>
+        <option value="6">6+ Guests</option>
+      </select>
+    </div>
+
+    <button class="search-button" type="submit">⌕ &nbsp; FIND A VILLA</button>
+  </form>
+</section>
+
+<section class="audience">
+  <div class="audience-grid">
+
+    <div class="audience-card guest-card">
+      <div class="audience-icon">♧</div>
+      <div>
+        <h3>For Guests</h3>
+        <p>Discover your perfect villa in Bali.</p>
+        <a href="#villas" class="audience-button">Explore Villas →</a>
+      </div>
+    </div>
+
+    <div class="audience-card owner-card" id="partner">
+      <div class="audience-icon">⌂</div>
+      <div>
+        <h3>For Owners</h3>
+        <p>Let us manage your villa with care.</p>
+        <a href="#contact" class="audience-button">Partner With Us →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section featured" id="villas">
+  <div class="section-title">
+    <div>
+      <h2>Featured Villas</h2>
+      <div class="title-line"></div>
+    </div>
+    <a href="#contact" class="text-link">Villa Inquiries →</a>
+  </div>
+
+  <div class="villa-empty">
+    <div class="villa-empty-icon">⌂</div>
+    <h3>Your Next Bali Escape Awaits</h3>
+    <p>
+      Our selected villa collection is currently being prepared.
+      Contact our team for personalized villa recommendations
+      and availability inquiries.
+    </p>
+    <a href="#contact" class="villa-contact">ENQUIRE ABOUT A VILLA →</a>
+  </div>
+</section>
+
+<section class="section services" id="services">
+  <div class="services-layout">
+
+    <div class="services-intro">
+      <h2>Our Services</h2>
       <p>
-        KALLORA brings together beautiful properties,
-        thoughtful management, and the warmth of Bali.
+        Comprehensive villa management solutions
+        to maximize your property's potential.
       </p>
     </div>
-  </section>
 
-  <section class="section contact" id="contact">
-    <p class="eyebrow">LET'S CONNECT</p>
-    <h2>Your Bali Journey Begins Here.</h2>
-    <p>
-      Looking for your next villa stay or interested
-      in partnering with KALLORA?
-    </p>
-    <a href="https://wa.me/" class="contact-btn">
-      CONTACT KALLORA ↗
-    </a>
-  </section>
+    <div class="service-item">
+      <div class="service-icon">⌂</div>
+      <h3>Villa Management</h3>
+      <p>End-to-end property management</p>
+    </div>
+
+    <div class="service-item">
+      <div class="service-icon">▦</div>
+      <h3>Reservation Management</h3>
+      <p>Optimize bookings and occupancy</p>
+    </div>
+
+    <div class="service-item">
+      <div class="service-icon">♧</div>
+      <h3>Guest Experience</h3>
+      <p>Personalized service for a memorable stay</p>
+    </div>
+
+    <div class="service-item">
+      <div class="service-icon">⚙</div>
+      <h3>Property Care</h3>
+      <p>Regular maintenance and quality control</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="section why-section" id="about">
+  <div class="why-layout">
+
+    <img
+      class="why-photo"
+      src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200"
+      alt="Elegant tropical Bali villa architecture">
+
+    <div class="why-content">
+      <h2>Why Kallora?</h2>
+      <div class="title-line"></div>
+
+      <p>
+        A trusted villa management partner in Bali,
+        combining local expertise, personalized service,
+        and a creative approach to bring the best value
+        for guests and villa owners.
+      </p>
+
+      <div class="values">
+        <div class="value">
+          <div class="value-icon">♧</div>
+          <h3>Local<br>Expertise</h3>
+        </div>
+
+        <div class="value">
+          <div class="value-icon">◇</div>
+          <h3>Quality<br>& Trust</h3>
+        </div>
+
+        <div class="value">
+          <div class="value-icon">♡</div>
+          <h3>Personalized<br>Service</h3>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
 </main>
 
-<footer>
-  © 2026 KALLORA VILLA MANAGEMENT · BALI, INDONESIA
+<footer id="contact">
+  <div class="footer-content">
+
+    <div>
+      <div class="footer-brand"><span>K</span>ALLORA</div>
+      <p class="footer-description">
+        Villa Management in Bali. Thoughtful property
+        management and exceptional guest experiences.
+      </p>
+    </div>
+
+    <div class="footer-links">
+      <h3>Explore</h3>
+      <a href="#villas">Our Villas</a>
+      <a href="#services">Our Services</a>
+      <a href="#about">About KALLORA</a>
+    </div>
+
+    <div class="footer-links">
+      <h3>Get in Touch</h3>
+      <a href="#partner">Partner With Us</a>
+      <a href="#contact">Contact Us</a>
+      <a href="#villas">Villa Inquiries</a>
+    </div>
+
+  </div>
+
+  <div class="copyright">
+    © 2026 KALLORA VILLA MANAGEMENT · BALI, INDONESIA
+  </div>
 </footer>
+
+<script>
+const menuToggle = document.getElementById('menuToggle');
+const mainNav = document.getElementById('mainNav');
+
+menuToggle.addEventListener('click', () => {
+  mainNav.classList.toggle('open');
+});
+
+mainNav.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    mainNav.classList.remove('open');
+  });
+});
+
+document.getElementById('villaSearch').addEventListener('submit', event => {
+  event.preventDefault();
+  document.getElementById('villas').scrollIntoView({
+    behavior: 'smooth'
+  });
+});
+</script>
 
 </body>
 </html>
